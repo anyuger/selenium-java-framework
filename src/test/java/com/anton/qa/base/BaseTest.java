@@ -8,11 +8,19 @@ import org.testng.annotations.BeforeMethod;
 
 import java.time.Duration;
 
+/**
+ * Parent class for all UI tests.
+ * Starts a fresh Chrome browser before each test and closes it afterwards,
+ * so tests stay independent of each other.
+ */
 public class BaseTest
 {
     protected WebDriver driver;
     protected WebDriverWait wait;
 
+    /**
+     * Opens a new browser session and navigates to the application.
+     */
     @BeforeMethod
     public void setUp()
     {
@@ -22,6 +30,9 @@ public class BaseTest
         driver.get("https://www.saucedemo.com");
     }
 
+    /**
+     * Closes the browser and ends the WebDriver session.
+     */
     @AfterMethod
     public void tearDown()
     {

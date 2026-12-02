@@ -1,5 +1,6 @@
 package com.anton.qa.pages;
 
+import com.anton.qa.base.BasePage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
@@ -8,10 +9,8 @@ import org.openqa.selenium.WebDriver;
  * Keeps the page's locators private, so tests interact with the page
  * only through its public methods.
  */
-public class LoginPage
+public class LoginPage extends BasePage
 {
-    private final WebDriver driver;
-
     private final By username = By.id("user-name");
     private final By password = By.id("password");
     private final By loginButton = By.id("login-button");
@@ -24,7 +23,7 @@ public class LoginPage
      */
     public LoginPage(final WebDriver driver)
     {
-        this.driver = driver;
+        super(driver);
     }
 
     /**
@@ -34,7 +33,7 @@ public class LoginPage
      */
     public void enterUsername(final String user)
     {
-        driver.findElement(username).sendKeys(user);
+        type(username, user);
     }
 
     /**
@@ -44,7 +43,7 @@ public class LoginPage
      */
     public void enterPassword(final String pass)
     {
-        driver.findElement(password).sendKeys(pass);
+        type(password, pass);
     }
 
     /**
@@ -52,7 +51,7 @@ public class LoginPage
      */
     public void clickLogin()
     {
-        driver.findElement(loginButton).click();
+        click(loginButton);
     }
 
     /**
@@ -75,6 +74,6 @@ public class LoginPage
      */
     public String getErrorMessage()
     {
-        return driver.findElement(errorMessage).getText();
+        return getText(errorMessage);
     }
 }
