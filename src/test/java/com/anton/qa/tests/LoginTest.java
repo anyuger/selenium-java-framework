@@ -1,47 +1,66 @@
 package com.anton.qa.tests;
 
 import com.anton.qa.base.BaseTest;
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
+import com.anton.qa.pages.InventoryPage;
+import com.anton.qa.pages.LoginPage;
 import org.testng.Assert;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
+/**
+ * Login scenarios for saucedemo: a successful login and error messages
+ * for invalid input.
+ */
 public class LoginTest extends BaseTest
 {
+    private LoginPage loginPage;
+
+    /**
+     * Creates the login page object before each test.
+     */
+    @BeforeMethod
+    public void initPage()
+    {
+        loginPage = new LoginPage(driver);
+    }
+
+    /**
+     * Verifies that a valid user lands on the Products page.
+     */
     @Test
     public void validLogin()
     {
-        driver.findElement(By.id("user-name")).sendKeys("standard_user");
-        driver.findElement(By.id("password")).sendKeys("secret_sauce");
-        driver.findElement(By.id("login-button")).click();
+        loginPage.login("standard_user", "secret_sauce");
 
-        WebElement title = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(By.className("title")));
+        InventoryPage inventoryPage = new InventoryPage(driver);
 
-        Assert.assertEquals(title.getText(),
+        Assert.assertEquals(inventoryPage.getTitle(),
                 "Products",
                 "Page title after login");
     }
 
+    /**
+     * Verifies the error message when Login is clicked with an empty username.
+     */
     @Test
     public void blankUsernameShowsError()
     {
-        driver.findElement(By.id("login-button")).click();
+        loginPage.clickLogin();
 
-        Assert.assertEquals(driver.findElement(By.cssSelector("[data-test='error']")).getText(),
+        Assert.assertEquals(loginPage.getErrorMessage(),
                 "Epic sadface: Username is required",
                 "Error message for blank username");
     }
 
+    /**
+     * Verifies the error message for a username that does not exist.
+     */
     @Test
     public void invalidUsernameShowsError()
     {
-        driver.findElement(By.id("user-name")).sendKeys("invalid username");
-        driver.findElement(By.id("password")).sendKeys("secret_sauce");
-        driver.findElement(By.id("login-button")).click();
+        loginPage.login("invalid-user", "secret_sauce");
 
-        Assert.assertEquals(driver.findElement(By.cssSelector("[data-test='error']")).getText(),
+        Assert.assertEquals(loginPage.getErrorMessage(),
                 "Epic sadface: Username and password do not match any user in this service",
                 "Error message for invalid username");
     }
