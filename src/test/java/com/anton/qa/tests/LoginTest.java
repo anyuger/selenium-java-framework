@@ -3,8 +3,10 @@ package com.anton.qa.tests;
 import com.anton.qa.base.BaseTest;
 import com.anton.qa.pages.InventoryPage;
 import com.anton.qa.pages.LoginPage;
+import com.anton.qa.utils.CsvReader;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 /**
@@ -13,6 +15,11 @@ import org.testng.annotations.Test;
  */
 public class LoginTest extends BaseTest
 {
+    private static final String VALID_LOGINS_CSV = "testdata/valid_logins.csv";
+    private static final String INVALID_LOGINS_CSV = "testdata/invalid_logins.csv";
+    private static final String INVALID_LOGINS = "invalidLogins";
+    private static final String VALID_LOGINS = "validLogins";
+
     private LoginPage loginPage;
 
     /**
@@ -25,43 +32,57 @@ public class LoginTest extends BaseTest
     }
 
     /**
-     * Verifies that a valid user lands on the Products page.
+     * Verifies that each accepted user lands on the Products page.
+     *
+     * @param user username to enter
+     * @param pass password to enter
      */
-    @Test
-    public void validLogin()
+    @Test(dataProvider = VALID_LOGINS)
+    public void validLogin(final String user, final String pass)
     {
-        loginPage.login("standard_user", "secret_sauce");
+        loginPage.login(user, pass);
 
         InventoryPage inventoryPage = new InventoryPage(driver);
 
         Assert.assertEquals(inventoryPage.getTitle(),
                 "Products",
-                "Page title after login");
+                "Page title after login for user '" + user + "'");
     }
 
     /**
-     * Verifies the error message when Login is clicked with an empty username.
+     * Verifies the error message shown for each invalid login combination.
+     *
+     * @param user          username to enter
+     * @param pass          password to enter
+     * @param expectedError expected error banner text
      */
-    @Test
-    public void blankUsernameShowsError()
+    @Test(dataProvider = INVALID_LOGINS)
+    public void invalidLoginShowsError(final String user, final String pass, final String expectedError)
     {
-        loginPage.clickLogin();
-
-        Assert.assertEquals(loginPage.getErrorMessage(),
-                "Epic sadface: Username is required",
-                "Error message for blank username");
+        loginPage.login(user, pass);
+        Assert.assertEquals(loginPage.getErrorMessage(), expectedError,
+                "Error message for user '" + user + "'");
     }
 
     /**
-     * Verifies the error message for a username that does not exist.
+     * Supplies valid login data from testdata/valid_logins.csv.
+     *
+     * @return rows of username and password
      */
-    @Test
-    public void invalidUsernameShowsError()
+    @DataProvider(name = VALID_LOGINS)
+    public Object[][] validLogins()
     {
-        loginPage.login("invalid-user", "secret_sauce");
+        return CsvReader.readRows(VALID_LOGINS_CSV, 2);
+    }
 
-        Assert.assertEquals(loginPage.getErrorMessage(),
-                "Epic sadface: Username and password do not match any user in this service",
-                "Error message for invalid username");
+    /**
+     * Supplies invalid login data from the CSV file.
+     *
+     * @return rows of username, password and expected error message
+     */
+    @DataProvider(name = INVALID_LOGINS)
+    public Object[][] invalidLogins()
+    {
+        return CsvReader.readRows(INVALID_LOGINS_CSV, 3);
     }
 }
