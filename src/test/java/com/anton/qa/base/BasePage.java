@@ -1,5 +1,6 @@
 package com.anton.qa.base;
 
+import com.anton.qa.utils.ConfigReader;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -16,9 +17,6 @@ import java.time.Duration;
  */
 public abstract class BasePage
 {
-    // Maximum time, in seconds, to wait for an element before failing.
-    private static final int WAIT_DURATION_SECONDS = 10;
-
     protected final WebDriver driver;
     protected final WebDriverWait wait;
 
@@ -31,7 +29,7 @@ public abstract class BasePage
     protected BasePage(final WebDriver driver)
     {
         this.driver = driver;
-        wait = new WebDriverWait(driver, Duration.ofSeconds(WAIT_DURATION_SECONDS));
+        wait = new WebDriverWait(driver, Duration.ofSeconds(ConfigReader.timeoutSeconds()));
     }
 
     /**
