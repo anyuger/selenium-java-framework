@@ -25,7 +25,7 @@ public class LoginTest extends BaseTest
     /**
      * Creates the login page object before each test.
      */
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void initPage()
     {
         loginPage = new LoginPage(driver);
@@ -37,7 +37,7 @@ public class LoginTest extends BaseTest
      * @param user username to enter
      * @param pass password to enter
      */
-    @Test(dataProvider = VALID_LOGINS)
+    @Test(dataProvider = VALID_LOGINS, groups = {"sanity", "regression"})
     public void validLogin(final String user, final String pass)
     {
         loginPage.login(user, pass);
@@ -56,7 +56,7 @@ public class LoginTest extends BaseTest
      * @param pass          password to enter
      * @param expectedError expected error banner text
      */
-    @Test(dataProvider = INVALID_LOGINS)
+    @Test(dataProvider = INVALID_LOGINS, groups = "regression")
     public void invalidLoginShowsError(final String user, final String pass, final String expectedError)
     {
         loginPage.login(user, pass);

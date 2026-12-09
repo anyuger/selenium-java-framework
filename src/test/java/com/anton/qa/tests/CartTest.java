@@ -18,7 +18,7 @@ public class CartTest extends BaseTest
     /**
      * Verifies that the cart badge counts each product added to the cart.
      */
-    @Test
+    @Test(groups = {"sanity", "regression"})
     public void addingProductUpdatesCartBadge()
     {
         new LoginPage(driver).login(ConfigReader.standardUsername(),

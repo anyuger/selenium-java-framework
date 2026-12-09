@@ -20,7 +20,7 @@ public class BaseTest
      * Opens a new browser session, headless if configured,
      * and navigates to the application.
      */
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void setUp()
     {
         final String baseUrl = ConfigReader.baseUrl();
@@ -39,7 +39,7 @@ public class BaseTest
     /**
      * Closes the browser and ends the WebDriver session.
      */
-    @AfterMethod
+    @AfterMethod(alwaysRun = true)
     public void tearDown()
     {
         driver.quit();

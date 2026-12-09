@@ -18,7 +18,7 @@ public abstract class BaseApiTest
     /**
      * Creates the request specification shared by all tests in the class.
      */
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)
     public void setUpApi()
     {
         spec = new RequestSpecBuilder()

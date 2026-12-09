@@ -17,7 +17,7 @@ public class PostsApiTest extends BaseApiTest
     /**
      * Verifies that an existing post is returned with the expected fields.
      */
-    @Test
+    @Test(groups = {"sanity", "regression"})
     public void getPostReturnsPost()
     {
         given()
@@ -34,7 +34,7 @@ public class PostsApiTest extends BaseApiTest
     /**
      * Verifies that creating a post returns 201 and echoes the sent data.
      */
-    @Test
+    @Test(groups = "regression")
     public void createPostReturnsCreatePost()
     {
         final String requestBody = """
@@ -60,7 +60,7 @@ public class PostsApiTest extends BaseApiTest
     /**
      * Verifies that requesting a post that does not exist returns 404.
      */
-    @Test
+    @Test(groups = "regression")
     public void missingPostReturns404()
     {
         given()
