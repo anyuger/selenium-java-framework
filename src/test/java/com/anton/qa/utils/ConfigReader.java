@@ -86,7 +86,7 @@ public final class ConfigReader
      */
     private static String get(final String key)
     {
-        final String value = PROPERTIES.getProperty(key);
+        final String value = System.getProperty(key, PROPERTIES.getProperty(key));
         if (value == null)
         {
             throw new IllegalStateException("Missing setting '" + key + "' in " + CONFIG_FILE);
@@ -132,5 +132,31 @@ public final class ConfigReader
             throw new UncheckedIOException("Cannot read config file: " + CONFIG_FILE, e);
         }
         return properties;
+    }
+
+    /**
+     * Returns whether the browser should run without a visible window.
+     *
+     * @return true for headless mode
+     * @throws IllegalStateException if the setting is missing or not true/false
+     */
+    public static boolean headless()
+    {
+        return getBoolean("headless");
+    }
+
+    /*
+     * Returns the value of a true/false setting.
+     * Rejects anything other than "true" or "false", because Boolean.parseBoolean
+     * would silently treat a typo like "ture" as false.
+     */
+    private static boolean getBoolean(final String key)
+    {
+        final String value = get(key).trim();
+        if (value.equalsIgnoreCase("true") || value.equalsIgnoreCase("false"))
+        {
+            return Boolean.parseBoolean(value);
+        }
+        throw new IllegalStateException("Setting '" + key + "' must be true or false: " + value);
     }
 }
