@@ -18,7 +18,7 @@ public class PostsApiTest extends BaseApiTest
      * Verifies that an existing post is returned with the expected fields.
      */
     @Test(groups = {"sanity", "regression"})
-    public void getPostReturnsPost()
+    public void getPostReturns200()
     {
         given()
                 .spec(spec)
@@ -35,7 +35,7 @@ public class PostsApiTest extends BaseApiTest
      * Verifies that creating a post returns 201 and echoes the sent data.
      */
     @Test(groups = "regression")
-    public void createPostReturnsCreatePost()
+    public void createPostReturns201()
     {
         final String requestBody = """
                 {

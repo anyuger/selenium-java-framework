@@ -32,7 +32,7 @@ public class BaseTest
             options.addArguments("--window-size=1920,1080");
         }
 
-        driver = new ChromeDriver();
+        driver = new ChromeDriver(options);
         driver.get(baseUrl);
     }
 
@@ -42,6 +42,9 @@ public class BaseTest
     @AfterMethod(alwaysRun = true)
     public void tearDown()
     {
-        driver.quit();
+        if (driver != null)
+        {
+            driver.quit();
+        }
     }
 }
