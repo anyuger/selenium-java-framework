@@ -24,6 +24,7 @@ public final class ConfigReader
      * Returns the base URL of the application under test.
      *
      * @return base URL, e.g. {@code https://www.saucedemo.com}
+     *
      * @throws IllegalStateException if the setting is missing
      */
     public static String baseUrl()
@@ -32,9 +33,21 @@ public final class ConfigReader
     }
 
     /**
+     * Returns the base URL of the API under test.
+     *
+     * @return API base URL, e.g. {@code https://jsonplaceholder.typicode.com}
+     * @throws IllegalStateException if the setting is missing
+     */
+    public static String apiBaseUrl()
+    {
+        return get("api.base.url");
+    }
+
+    /**
      * Returns the maximum time to wait for an element before failing.
      *
      * @return timeout in seconds
+     *
      * @throws IllegalStateException if the setting is missing or not a number
      */
     public static int timeoutSeconds()
@@ -46,6 +59,7 @@ public final class ConfigReader
      * Returns the username of the standard test account.
      *
      * @return username of the standard user
+     *
      * @throws IllegalStateException if the setting is missing
      */
     public static String standardUsername()
@@ -57,6 +71,7 @@ public final class ConfigReader
      * Returns the password of the standard test account.
      *
      * @return password of the standard user
+     *
      * @throws IllegalStateException if the setting is missing
      */
     public static String standardPassword()
